@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderLens</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="map"></div>
+
+    <div class="overlay-container">
+        <header class="header">
+            <h1>WanderLens</h1>
+            <p>Go anywhere in a snap.</p>
+        </header>
+
+        <div class="controls-wrapper">
+            <!-- Uploaded Image Preview (Hidden by default until upload) -->
+            <div id="photo-preview-container" class="photo-preview-container hidden">
+                <img id="photo-preview" src="" alt="User photo">
+                <button id="remove-photo" class="remove-photo-btn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <!-- Upload Button (hidden if photo exists, or styled differently) -->
+            <input type="file" id="photo-upload" accept="image/*" hidden>
+            <button id="upload-trigger" class="upload-btn hidden">
+                <i class="fas fa-camera"></i> Upload Photo
+            </button>
+
+            <!-- Pose Selector -->
+            <div class="pose-selector">
+                <button id="pose-btn" class="pose-btn">
+                    <i class="fas fa-child"></i> Pose: <span id="current-pose">Standing</span>
+                </button>
+                <div id="pose-options" class="pose-options hidden">
+                    <div class="pose-tabs">
+                        <div class="pose-tab" data-category="woman">Woman</div>
+                        <div class="pose-tab active" data-category="man">Man</div>
+                        <div class="pose-tab" data-category="child">Child</div>
+                    </div>
+                    <div class="pose-grid">
+                        <!-- Poses will be rendered here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Style Selector -->
+            <div class="style-selector">
+                <button id="style-btn" class="style-btn">
+                    <i class="fas fa-paint-brush"></i> Style: <span id="current-style">Realistic</span>
+                </button>
+                <div id="style-options" class="style-options hidden">
+                    <div class="style-option selected" data-value="Realistic">
+                        <i class="fas fa-camera"></i> Realistic
+                    </div>
+                    <div class="style-option" data-value="Anime">
+                        <i class="fas fa-star"></i> Anime
+                    </div>
+                    <div class="style-option" data-value="Ghibli">
+                        <i class="fas fa-cloud"></i> Ghibli
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="location-search" placeholder="New York">
+                <button id="search-btn" class="search-action-btn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+
+            <!-- Snap Button -->
+            <button id="snap-btn" class="snap-btn">
+                <i class="fas fa-camera-retro"></i> Snap Photo
+            </button>
+        </div>
+
+        <!-- Generated Result -->
+        <div id="result-container" class="result-container hidden">
+            <div id="loading-spinner" class="hidden">
+                <i class="fas fa-circle-notch fa-spin"></i> Generating...
+            </div>
+            <img id="generated-image" src="" alt="Generated Photo" class="hidden">
+        </div>
+
+        <!-- Gallery Section -->
+        <div id="gallery-container" class="gallery-container hidden">
+            <h3>Your WanderLens Gallery</h3>
+            <div id="gallery-grid" class="gallery-grid">
+                <!-- Gallery items will be added here dynamically -->
+            </div>
+            
+            <!-- Pagination Controls -->
+            <div class="pagination-controls">
+                <button id="prev-page-btn" class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                <span id="page-info">Page 1</span>
+                <button id="next-page-btn" class="page-btn" disabled><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <button id="close-gallery" class="close-gallery-btn"><i class="fas fa-times"></i> Close</button>
+        </div>
+    </div>
+
+    <!-- Gallery Toggle Button -->
+    <button id="gallery-toggle-btn" class="gallery-toggle-btn">
+        <i class="fas fa-images"></i> Gallery
+    </button>
+
+    <!-- Image Lightbox/Modal -->
+    <div id="image-lightbox" class="lightbox hidden">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <div id="caption"></div>
+    </div>
+
+    <!-- Custom Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Delete Photo?</h3>
+            </div>
+            <p>Are you sure you want to delete this photo? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancel-delete" class="modal-btn cancel">Cancel</button>
+                <button id="confirm-delete" class="modal-btn delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+</html>
